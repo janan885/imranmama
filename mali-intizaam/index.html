@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مالی انتظام - ڈیش بورڈ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-logo">
+            <h1>مالی انتظام</h1>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="active">ڈیش بورڈ</a>
+            <a href="kharcha.html">خرچہ</a>
+            <a href="income.html">آمدنی</a>
+            <a href="loans.html">قرض</a>
+            <a href="savings.html">بچت</a>
+        </div>
+        <div class="nav-actions">
+            <button class="notification-btn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <button class="profile-btn">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-container">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <div class="welcome-section">
+                <h2>خوش آمدید!</h2>
+                <p id="currentDate"></p>
+            </div>
+            <div class="period-filter">
+                <select id="monthFilter">
+                    <option value="current">موجودہ مہینہ</option>
+                    <option value="last">پچھلا مہینہ</option>
+                    <option value="year">سال</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Financial Health Score -->
+        <div class="health-score-section">
+            <div class="score-card">
+                <h3>مالی صحت سکور</h3>
+                <div class="circular-chart">
+                    <svg viewBox="0 0 36 36">
+                        <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#eee" stroke-width="3"/>
+                        <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#4CAF50" stroke-width="3"/>
+                    </svg>
+                    <div class="score">75</div>
+                </div>
+                <div class="score-factors">
+                    <div class="factor">
+                        <span>بچت کی شرح</span>
+                        <div class="progress-bar"><div style="width: 80%"></div></div>
+                    </div>
+                    <div class="factor">
+                        <span>خرچہ مینجمنٹ</span>
+                        <div class="progress-bar"><div style="width: 65%"></div></div>
+                    </div>
+                    <div class="factor">
+                        <span>قرض کی شرح</span>
+                        <div class="progress-bar"><div style="width: 90%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="quick-stats">
+            <div class="stat-card income">
+                <i class="fas fa-arrow-down"></i>
+                <div class="stat-info">
+                    <h4>کل آمدنی</h4>
+                    <p>75,000 روپے</p>
+                    <span class="trend positive">+12% پچھلے مہینے سے</span>
+                </div>
+            </div>
+            <div class="stat-card expenses">
+                <i class="fas fa-arrow-up"></i>
+                <div class="stat-info">
+                    <h4>کل خرچہ</h4>
+                    <p>45,000 روپے</p>
+                    <span class="trend negative">+8% پچھلے مہینے سے</span>
+                </div>
+            </div>
+            <div class="stat-card savings">
+                <i class="fas fa-piggy-bank"></i>
+                <div class="stat-info">
+                    <h4>کل بچت</h4>
+                    <p>30,000 روپے</p>
+                    <span class="trend positive">+15% پچھلے مہینے سے</span>
+                </div>
+            </div>
+            <div class="stat-card loans">
+                <i class="fas fa-hand-holding-usd"></i>
+                <div class="stat-info">
+                    <h4>کل قرض</h4>
+                    <p>20,000 روپے</p>
+                    <span class="trend positive">-5% پچھلے مہینے سے</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>ماہانہ آمدنی بمقابلہ خرچہ</h3>
+                    <div class="chart-controls">
+                        <button class="chart-type-btn active" data-type="bar">بار</button>
+                        <button class="chart-type-btn" data-type="line">لائن</button>
+                    </div>
+                </div>
+                <canvas id="monthlyChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>خرچہ تقسیم</h3>
+                </div>
+                <canvas id="expensesPieChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Budget Goals -->
+        <div class="budget-goals">
+            <div class="section-header">
+                <h3>بجٹ مقاصد</h3>
+                <button class="add-goal-btn">+ نیا مقصد</button>
+            </div>
+            <div class="goals-grid">
+                <div class="goal-card">
+                    <div class="goal-info">
+                        <h4>ایمرجنسی فنڈ</h4>
+                        <p>100,000 روپے کا ہدف</p>
+                    </div>
+                    <div class="goal-progress">
+                        <div class="progress-bar">
+                            <div style="width: 75%"></div>
+                        </div>
+                        <span>75%</span>
+                    </div>
+                </div>
+                <!-- Add more goal cards here -->
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="transactions-section">
+            <div class="section-header">
+                <h3>حالیہ لین دین</h3>
+                <a href="transactions.html">سب دیکھیں</a>
+            </div>
+            <div class="transactions-list">
+                <!-- Transactions will be loaded dynamically -->
+            </div>
+        </div>
+
+        <!-- Upcoming Bills -->
+        <div class="upcoming-bills">
+            <div class="section-header">
+                <h3>آنے والے بل</h3>
+                <button class="add-bill-btn">+ نیا بل</button>
+            </div>
+            <div class="bills-timeline">
+                <div class="bill-item">
+                    <div class="bill-date">15 مارچ</div>
+                    <div class="bill-info">
+                        <h4>بجلی کا بل</h4>
+                        <p>5,000 روپے</p>
+                    </div>
+                    <button class="pay-btn">ادا کریں</button>
+                </div>
+                <!-- Add more bill items here -->
+            </div>
+        </div>
+
+        <!-- Smart Insights -->
+        <div class="insights-section">
+            <h3>اسمارٹ تجزیہ</h3>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>خرچہ کا رجحان</h4>
+                    <p>آپ کا کھانے پینے کا خرچہ پچھلے مہینے سے 15% کم ہوا ہے</p>
+                </div>
+                <div class="insight-card">
+                    <i class="fas fa-piggy-bank"></i>
+                    <h4>بچت کی کامیابی</h4>
+                    <p>آپ نے اپنے ماہانہ بچت کے ہدف کو حاصل کر لیا!</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notifications Panel -->
+    <div id="notificationsPanel" class="notifications-panel">
+        <div class="panel-header">
+            <h3>نوٹیفیکیشنز</h3>
+            <button class="close-panel">&times;</button>
+        </div>
+        <div class="notifications-list">
+            <!-- Notifications will be loaded dynamically -->
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html> 

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خرچہ | مالی انتظام</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-links">
+            <a href="index.html">گھر</a>
+            <a href="kharcha.html" class="active">خرچہ</a>
+            <a href="#">آمدنی</a>
+            <a href="#">قرض</a>
+            <a href="#">بچت</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>خرچہ</h1>
+            <button id="addExpenseBtn" class="add-btn">
+                <i class="fas fa-plus"></i> نیا خرچہ شامل کریں
+            </button>
+        </header>
+
+        <main>
+            <!-- Categories Grid -->
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>کھانا پینا</h3>
+                    <p>0 روپے</p>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>گھریلو اخراجات</h3>
+                    <p>0 روپے</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>تعلیم</h3>
+                    <p>0 روپے</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>گاڑی</h3>
+                    <p>0 روپے</p>
+                </div>
+            </div>
+
+            <!-- Expenses List -->
+            <div class="expenses-list">
+                <h2>حالیہ اخراجات</h2>
+                <div id="expensesList"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div id="expenseModal" class="modal">
+        <div class="modal-content">
+            <h2>نیا خرچہ شامل کریں</h2>
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label>رقم</label>
+                    <input type="number" id="amount" required>
+                </div>
+                <div class="form-group">
+                    <label>تفصیل</label>
+                    <input type="text" id="description" required>
+                </div>
+                <div class="form-group">
+                    <label>قسم</label>
+                    <select id="category" required>
+                        <option value="کھانا پینا">کھانا پینا</option>
+                        <option value="گھریلو اخراجات">گھریلو اخراجات</option>
+                        <option value="تعلیم">تعلیم</option>
+                        <option value="گاڑی">گاڑی</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>تاریخ</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label>ادائیگی کا طریقہ</label>
+                    <select id="paymentMethod" required>
+                        <option value="نقد">نقد</option>
+                        <option value="کارڈ">کارڈ</option>
+                        <option value="آنلائن">آنلائن</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="save-btn">محفوظ کریں</button>
+                    <button type="button" class="cancel-btn">منسوخ کریں</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="kharcha.js"></script>
+</body>
+</html> 
